@@ -1,0 +1,74 @@
+
+.veg-container {
+  padding: 30px;
+  background-color: #f5f9f2;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.veg-container h1 {
+  color: #258b36;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.veg-container p {
+  color: #555;
+  font-size: 18px;
+}
+
+.veg-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.veg-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  transition: 0.3s;
+}
+
+.veg-card:hover {
+  transform: translateY(-5px);
+}
+
+.veg-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.veg-card h3 {
+  margin: 12px;
+  color: #333;
+}
+
+.veg-card h4 {
+  color: #258b36;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.veg-card button {
+  background-color: #258b36;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.veg-card button:hover {
+  background-color: #176b27;
+}
+
+@media (max-width: 650px) {
+  .veg-products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
