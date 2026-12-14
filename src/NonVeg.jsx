@@ -1,9 +1,11 @@
 
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
+import { toast } from "react-toastify";
 import "./assets/NonVeg.css";
 
-function NonVeg({ search }) {
+function NonVeg({ search = "" }) {
+
   const dispatch = useDispatch();
 
   const products = [
@@ -47,18 +49,34 @@ function NonVeg({ search }) {
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(
-      (search || "").toLowerCase()
+      search.toLowerCase()
     )
   );
 
+  // Add to Cart with Toastify
+  const handleAddToCart = (product) => {
+
+    dispatch(addToCart(product));
+
+    toast.success(
+      `${product.name} added to cart successfully!`
+    );
+
+  };
+
   return (
     <div className="nonveg-container">
+
       <h1>Non-Veg Food 🍗</h1>
+
       <p>Delicious food for everyone!</p>
 
       <div className="nonveg-products">
+
         {filteredProducts.map((product, index) => (
+
           <div className="nonveg-card" key={index}>
+
             <img
               src={product.image}
               alt={product.name}
@@ -69,17 +87,21 @@ function NonVeg({ search }) {
             <h4>₹{product.price}</h4>
 
             <button
-              onClick={() => dispatch(addToCart(product))}
+              onClick={() => handleAddToCart(product)}
             >
-              Add to Cart
+              🛒 Add to Cart
             </button>
+
           </div>
+
         ))}
+
       </div>
 
       {filteredProducts.length === 0 && (
         <p>No products found!</p>
       )}
+
     </div>
   );
 }

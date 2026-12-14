@@ -1,4 +1,8 @@
 
+/* =================================
+   NON VEG PAGE
+================================= */
+
 .nonveg-container {
   padding: 30px;
   background-color: #fff8f2;
@@ -6,51 +10,77 @@
   text-align: center;
 }
 
+/* Heading */
+
 .nonveg-container h1 {
   color: #d35400;
-  margin-bottom: 10px;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.3;
 }
+
+/* Subtitle */
 
 .nonveg-container p {
   color: #555;
   font-size: 18px;
+  margin: 0;
+  line-height: 1.5;
 }
+
+/* Product Grid */
 
 .nonveg-products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
-  margin-top: 30px;
+  margin-top: 35px;
 }
+
+/* Product Card */
 
 .nonveg-card {
   background: white;
   padding: 15px;
   border-radius: 12px;
   box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-  transition: 0.3s;
+  transition: 0.3s ease;
+  overflow: hidden;
 }
 
 .nonveg-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
 }
+
+/* Product Image */
 
 .nonveg-card img {
   width: 100%;
   height: 180px;
   object-fit: cover;
   border-radius: 10px;
+  display: block;
 }
 
+/* Product Name */
+
 .nonveg-card h3 {
+  color: #333;
+  font-size: 21px;
   margin: 12px;
 }
+
+/* Product Price */
 
 .nonveg-card h4 {
   color: #d35400;
   font-size: 20px;
   margin-bottom: 12px;
 }
+
+/* Add To Cart Button */
 
 .nonveg-card button {
   background-color: #d35400;
@@ -59,14 +89,38 @@
   padding: 10px 20px;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
 }
 
 .nonveg-card button:hover {
   background-color: #a04000;
 }
 
-@media (max-width: 650px) {
+.nonveg-card button:active {
+  transform: scale(0.97);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
   .nonveg-products {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .nonveg-container {
+    padding: 20px;
+  }
+
+  .nonveg-container h1 {
+    font-size: 30px;
+  }
+
+  .nonveg-products {
+    grid-template-columns: 1fr;
   }
 }

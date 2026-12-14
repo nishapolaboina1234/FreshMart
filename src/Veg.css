@@ -1,74 +1,126 @@
 
+/* =================================
+   FRESHMART - VEG PAGE
+================================= */
+
 .veg-container {
   padding: 30px;
-  background-color: #f5f9f2;
+  background-color: #f1fff2;
   min-height: 100vh;
   text-align: center;
 }
 
+/* Heading */
+
 .veg-container h1 {
-  color: #258b36;
-  font-size: 32px;
-  margin-bottom: 10px;
+  color: #287a42;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.3;
 }
+
+/* Subtitle */
 
 .veg-container p {
   color: #555;
   font-size: 18px;
+  margin: 0;
+  line-height: 1.5;
 }
+
+/* Product Grid */
 
 .veg-products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
-  margin-top: 30px;
+  margin-top: 35px;
 }
 
+/* Product Card */
+
 .veg-card {
-  background-color: white;
+  background: white;
   padding: 15px;
   border-radius: 12px;
   box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-  transition: 0.3s;
+  transition: 0.3s ease;
+  overflow: hidden;
 }
 
 .veg-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
 }
+
+/* Product Image */
 
 .veg-card img {
   width: 100%;
   height: 180px;
   object-fit: cover;
   border-radius: 10px;
+  display: block;
 }
+
+/* Product Name */
 
 .veg-card h3 {
-  margin: 12px;
   color: #333;
+  font-size: 21px;
+  margin: 12px;
 }
 
+/* Product Price */
+
 .veg-card h4 {
-  color: #258b36;
+  color: #287a42;
   font-size: 20px;
   margin-bottom: 12px;
 }
 
+/* Add To Cart Button */
+
 .veg-card button {
-  background-color: #258b36;
+  background-color: #287a42;
   color: white;
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
 }
 
 .veg-card button:hover {
-  background-color: #176b27;
+  background-color: #185b2e;
 }
 
-@media (max-width: 650px) {
+.veg-card button:active {
+  transform: scale(0.97);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
   .veg-products {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .veg-container {
+    padding: 20px;
+  }
+
+  .veg-container h1 {
+    font-size: 30px;
+  }
+
+  .veg-products {
+    grid-template-columns: 1fr;
   }
 }
